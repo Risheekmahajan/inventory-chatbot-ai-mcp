@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">IMS</div>
+            <div class="brand-text">
+                <h2>Inventory AI</h2>
+                <p>Management Dashboard</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Inventory</a>
+            <a href="#">Categories</a>
+            <a href="#">Suppliers</a>
+            <a href="#">Reorder Requests</a>
+            <a href="#">Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">
+                    {{ user.name[0] if user.name else "A" }}
+                </div>
+                <div>
+                    <div class="user-name">{{ user.name }}</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div>
+                <h1>Inventory Management</h1>
+                <p>AI-powered inventory monitoring and stock intelligence</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notify-btn">
+                    Low Stock Alerts
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero-card">
+            <div class="hero-content">
+                <div>
+                    <span class="hero-badge">AI Inventory Assistant</span>
+                    <h2>Welcome back, {{ user.name }}</h2>
+                    <p>
+                        Monitor inventory levels, identify low-stock components,
+                        manage suppliers, and interact with the AI assistant
+                        using natural language.
+                    </p>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="primary-btn">View Inventory</button>
+                    <button class="secondary-btn">Generate Report</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">📦</div>
+                <div class="stat-info">
+                    <span>Total Products</span>
+                    <h3>124</h3>
+                    <small>Across all categories</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">⚠</div>
+                <div class="stat-info">
+                    <span>Low Stock</span>
+                    <h3>8</h3>
+                    <small>Require attention</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🚚</div>
+                <div class="stat-info">
+                    <span>Suppliers</span>
+                    <h3>18</h3>
+                    <small>Active vendors</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📂</div>
+                <div class="stat-info">
+                    <span>Categories</span>
+                    <h3>6</h3>
+                    <small>Inventory groups</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content -->
+        <section class="content-grid">
+
+            <!-- Categories -->
+            <div class="categories-panel">
+                <div class="panel-header">
+                    <h3>Browse Categories</h3>
+                    <p>Select a category to explore components and stock</p>
+                </div>
+
+                <div id="category-grid" class="category-grid"></div>
+            </div>
+
+            <!-- AI Assistant -->
+            <div class="assistant-panel">
+
+                <div class="assistant-header">
+                    <div class="assistant-title">
+                        <div class="assistant-icon">AI</div>
+                        <div>
+                            <h3>Inventory Assistant</h3>
+                            <p>Ask about stock, suppliers, and components</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-prompts">
+                    <button onclick="quickAsk('How many ESP32-CAM do we have?')">
+                        ESP32-CAM stock
+                    </button>
+                    <button onclick="quickAsk('Show low stock items')">
+                        Low stock
+                    </button>
+                    <button onclick="quickAsk('Tell me about ESP32-CAM')">
+                        Product info
+                    </button>
+                    <button onclick="quickAsk('Reorder ESP32-CAM')">
+                        Create reorder
+                    </button>
+                </div>
+
+                <div id="conversation" class="conversation">
+                    <div class="bot-message">
+                        <strong>Inventory Assistant</strong><br><br>
+                        I can help you:
+                        <ul>
+                            <li>Check live inventory stock</li>
+                            <li>Monitor low-stock items</li>
+                            <li>View supplier information</li>
+                            <li>Create reorder requests</li>
+                            <li>Answer product and inventory questions</li>
+                        </ul>
+                        Try asking: <em>"How many ESP32-CAM do we have?"</em>
+                    </div>
+                </div>
+
+                <div class="assistant-input">
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Ask about inventory, products, or stock..."
+                        onkeypress="if(event.key==='Enter') sendMessage()"
+                    >
+                    <button onclick="sendMessage()" class="send-btn">
+                        Send
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
